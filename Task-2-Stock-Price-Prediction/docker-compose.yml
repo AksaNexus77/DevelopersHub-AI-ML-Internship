@@ -1,0 +1,24 @@
+services:
+  stock-prediction:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stock-prediction-task2
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+    command: ["python", "-m", "src.main", "--ticker", "AAPL", "--period", "2y"]
+
+  stock-notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stock-prediction-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - ./src:/app/src
+    command: ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
