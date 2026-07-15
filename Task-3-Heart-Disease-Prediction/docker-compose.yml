@@ -1,0 +1,24 @@
+services:
+  heart-disease-prediction:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: heart-disease-task3
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+    command: ["python", "-m", "src.main"]
+
+  heart-disease-notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: heart-disease-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - ./src:/app/src
+    command: ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
