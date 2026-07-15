@@ -1,0 +1,13 @@
+# Core (required for the runnable offline retrieval demo)
+pandas>=2.0.0
+scikit-learn>=1.3.0
+streamlit>=1.35.0
+pytest>=8.0.0
+jupyter>=1.0.0
+nbconvert>=7.0.0
+
+# Fine-tuning (required only for src/finetune.py and FineTunedBackend —
+# install these separately on a machine with GPU/torch support)
+torch>=2.0.0
+transformers>=4.40.0
+datasets>=2.19.0

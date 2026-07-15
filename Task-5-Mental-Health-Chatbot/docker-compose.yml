@@ -1,0 +1,35 @@
+services:
+  chatbot-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mental-health-chatbot-demo-task5
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+    command: ["python", "-m", "src.main"]
+
+  chatbot-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mental-health-chatbot-cli-task5
+    stdin_open: true
+    tty: true
+    command: ["python", "-m", "src.cli"]
+
+  chatbot-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mental-health-chatbot-web-task5
+    ports:
+      - "8501:8501"
+    command: ["streamlit", "run", "src/app.py", "--server.address=0.0.0.0"]
+
+  chatbot-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mental-health-chatbot-tests-task5
+    command: ["python", "-m", "pytest", "tests/", "-v"]
