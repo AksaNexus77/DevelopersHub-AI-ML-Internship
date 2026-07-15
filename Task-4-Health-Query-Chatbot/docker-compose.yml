@@ -1,0 +1,41 @@
+services:
+  chatbot-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: health-chatbot-demo-task4
+    env_file:
+      - .env
+    volumes:
+      - ./outputs:/app/outputs
+    command: ["python", "-m", "src.main"]
+
+  chatbot-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: health-chatbot-cli-task4
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    command: ["python", "-m", "src.cli"]
+
+  chatbot-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: health-chatbot-tests-task4
+    command: ["python", "-m", "pytest", "tests/", "-v"]
+
+  chatbot-streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: health-chatbot-streamlit-task4
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    command: ["streamlit", "run", "src/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
