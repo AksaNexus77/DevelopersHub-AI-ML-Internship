@@ -1,0 +1,24 @@
+services:
+  iris-eda:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iris-eda-task1
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+    command: ["python", "-m", "src.main"]
+
+  iris-notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iris-eda-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./outputs:/app/outputs
+      - ./data:/app/data
+      - ./src:/app/src
+    command: ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
